@@ -12,12 +12,12 @@ const ACCESS_SECRET = process.env.ACCESS_SECRET;
 const REFRESH_SECRET = process.env.REFRESH_SECRET;
 if (!ACCESS_SECRET || !REFRESH_SECRET) throw new Error("Missing JWT secrets");
 
-export function hashToken(token: string): string {
+const hashToken = (token: string): string =>  {
     return crypto.createHash('sha256').update(token).digest('hex');
 }
 
 type DbOrTx = Pick<typeof db, "insert">;
-export const generateAndSaveTokens = async (userId: string, executor: DbOrTx = db) => {
+const generateAndSaveTokens = async (userId: string, executor: DbOrTx = db) => {
     const accessToken = jwt.sign({ userId }, ACCESS_SECRET, { expiresIn: '15m' });
     
     // Including a random jti ensures uniqueness even if generated in the same second
