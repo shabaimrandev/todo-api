@@ -8,6 +8,20 @@
       "when": 1797704750844,
       "tag": "0000_huge_norman_osborn",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797878564645,
+      "tag": "0001_boring_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797915502787,
+      "tag": "0002_cuddly_richard_fisk",
+      "breakpoints": true
     }
   ]
 }

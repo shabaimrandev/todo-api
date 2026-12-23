@@ -1,11 +1,16 @@
-import express, { type Express, type Response } from 'express';
+import express, { type Application } from 'express';
+import authRoutes from './modules/auth/auth.route.ts';
+import { errorHandler } from './middleware/errorHandler.ts';
 
-const app: Express = express();
+const app: Application = express();
 
+// Body Parser Middleware (Must come before routes!)
 app.use(express.json());
 
-app.use('/api/v1/auth', (res: Response) => {
-    res.send('Welcome to the Todo API!');
-});
+// Mount Routes
+app.use('/api/v1/auth', authRoutes);
+
+// Error Handler (Catches errors passed via next(error))
+app.use(errorHandler);
 
 export default app;
