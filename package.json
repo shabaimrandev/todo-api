@@ -6,9 +6,9 @@
     "main": "src/index.ts",
     "scripts": {
         "start": "node src/index.ts",
-        "dev": "nodemon --watch . --ext ts,json --exec node src/index.ts",
+        "dev": "nodemon --watch . --ext ts,json,env,local --exec \"node --env-file=.env --env-file=.env.local src/index.ts\"",
         "typecheck": "tsc --noEmit",
-        "test": "node --test"
+        "test": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --test"
     },
     "keywords": [
         "todo",

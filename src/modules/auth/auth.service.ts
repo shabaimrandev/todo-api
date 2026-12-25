@@ -4,8 +4,8 @@ import jwt from "jsonwebtoken";
 import type {  RegisterInput, LoginInput } from "./auth.schema.ts";
 import { AppError } from "../../utils/AppError.ts";
 
-import { and, eq, gt } from "drizzle-orm";
 import { db } from "../../db/index.ts";
+import { and, eq, gt } from "drizzle-orm";
 import { users, refreshTokens } from "../../db/schema.ts";
 
 const ACCESS_SECRET = process.env.ACCESS_SECRET;

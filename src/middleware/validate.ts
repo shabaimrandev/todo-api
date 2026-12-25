@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import {z, ZodError } from "zod";
+import { z, ZodError } from "zod";
 
 export const validate = (schema: z.ZodObject) =>
     async (req: Request, res: Response, next: NextFunction) => {
@@ -17,7 +17,7 @@ export const validate = (schema: z.ZodObject) =>
                     status: 'fail',
                     message: 'Validation failed',
                     errors: error.issues.map((e) => ({
-                        field: e.path.slice(1).join('.'),
+                        field: e.path.slice(1).join('.') || 'body',
                         message: e.message
                     }))
                 });

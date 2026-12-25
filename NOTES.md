@@ -35,3 +35,11 @@ Useful notes compilation.
 - Exports the single router object (and all the routes attached to it) as the primary export of that file. You can name it whatever you want when importing. Because your file uses export default router;, JavaScript and TypeScript treat router as the single "primary" export of that module. When another file imports a default export, it doesn't look for a specific variable name—it just grabs whatever was marked as default and assigns it to the new variable name you choose.
 - import express: This is the default import. It brings in the main Express function, which you call (e.g., const app = express()) to create your server instance and configure middleware or routes. + { Application, Request, Response, NextFunction }: These are named TypeScript type imports. They do not run any code; instead, they give your editor autocomplete and error-checking so you don't accidentally use wrong properties or methods.
 - Loads Node.js's built-in cryptographic module in ES modules (ESM), though 'node:crypto' is now the preferred specifier to explicitly signal a built-in module.
+
+## Extras
+![How Express's Request Generic Works](screenshots/how-express-request-generic-works.png)
+
+***
+
+![Why the .d.ts file](screenshots/why-the-.d.ts-file.png)
+
